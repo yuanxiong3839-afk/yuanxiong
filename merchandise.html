@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merchandise — Yuan Xiong</title>
+<meta name="description" content="Yuan Xiong — 视觉设计师 / 插画师 / 角色设计师作品集">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- ===== 左侧：虚拟人物 + 导航菜单 ===== -->
+    <aside class="sidebar">
+      <div class="avatar">
+        <!-- 换成你的虚拟人物图：assets/avatar.png -->
+        <img src="assets/avatar.jpg" alt="Yuan Xiong 的虚拟人物">
+      </div>
+
+      <h1 class="site-name">Yuan Xiong</h1>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Illustration</a></li>
+          <li><a href="character-design.html">Character Design</a></li>
+          <li><a href="merchandise.html" class="is-active">Merchandise</a></li>
+          <li><a href="traditional-art.html">Traditional Art</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-foot">&copy; 2026 Yuan Xiong</p>
+    </aside>
+
+    <!-- ===== 右侧：当前标签 + 作品展示 ===== -->
+    <main class="content">
+      <h2 class="section-title">Merchandise<small>周边设计</small></h2>
+
+      <div class="carousel" data-carousel>
+        <div class="carousel-viewport">
+          <ul class="carousel-track" data-track>
+            <li class="carousel-slide">
+              <img src="assets/merch/merch-01.jpg" alt="Merchandise 作品 01" loading="lazy">
+            </li>
+            <li class="carousel-slide">
+              <img src="assets/merch/merch-02.jpg" alt="Merchandise 作品 02" loading="lazy">
+            </li>
+            <li class="carousel-slide">
+              <img src="assets/merch/merch-03.jpg" alt="Merchandise 作品 03" loading="lazy">
+            </li>
+          </ul>
+        </div>
+
+        <button class="carousel-zone carousel-zone--prev" type="button" aria-label="上一张" data-prev>
+          <span class="carousel-arrow">&#8249;</span>
+        </button>
+        <button class="carousel-zone carousel-zone--next" type="button" aria-label="下一张" data-next>
+          <span class="carousel-arrow">&#8250;</span>
+        </button>
+
+        <div class="carousel-counter"><span data-current>1</span> / <span data-total>3</span></div>
+
+        <div class="carousel-dots" data-dots>
+          <button class="carousel-dot is-active" type="button" aria-label="第 1 张" data-dot="0"></button>
+          <button class="carousel-dot" type="button" aria-label="第 2 张" data-dot="1"></button>
+          <button class="carousel-dot" type="button" aria-label="第 3 张" data-dot="2"></button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+  (function () {
+    var root = document.querySelector('[data-carousel]');
+    if (!root) return;
+
+    var track   = root.querySelector('[data-track]');
+    var slides  = root.querySelectorAll('.carousel-slide');
+    var dots    = root.querySelectorAll('[data-dot]');
+    var current = root.querySelector('[data-current]');
+    var total   = slides.length;
+    var index   = 0;
+
+    function render() {
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      current.textContent = index + 1;
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === index);
+      });
+    }
+
+    function go(step) {
+      index = (index + step + total) % total;
+      render();
+    }
+
+    root.querySelector('[data-prev]').addEventListener('click', function () { go(-1); });
+    root.querySelector('[data-next]').addEventListener('click', function () { go(1); });
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        index = i;
+        render();
+      });
+    });
+
+    root.tabIndex = 0;
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+  })();
+  </script>
+</body>
+</html>
